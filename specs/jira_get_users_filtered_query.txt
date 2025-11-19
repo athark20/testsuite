@@ -1,0 +1,17 @@
+Test Case ID: GET-USERS-FILTERED-200
+Title: Get users with query filter returns filtered results
+
+Preconditions:
+- JSONPlaceholder API is available at https://jsonplaceholder.typicode.com.
+- The API supports filtering users via query parameters, for example: /users?username=Bret.
+
+Steps:
+1. Send a GET request to https://jsonplaceholder.typicode.com/users?username=Bret.
+2. Observe the response status code.
+3. Observe the response JSON body.
+
+Expected Result:
+- Response status code is 200.
+- Response JSON is an array (list) of user objects.
+- Each object in the array has at least the fields: id, name, username, email.
+- For every user object in the array, the "username" field equals "Bret".

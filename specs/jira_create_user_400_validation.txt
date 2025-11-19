@@ -1,0 +1,24 @@
+Test Case ID: CREATE-USER-400
+Title: Create user with invalid payload returns 400 Bad Request
+
+Preconditions:
+- User API is available at https://api.example.com.
+- Endpoint POST /users validates required fields and email format.
+
+Steps:
+1. Prepare a JSON request body with invalid data:
+   {
+     "name": "",
+     "username": "x",
+     "email": "not-an-email"
+   }
+2. Send a POST request to https://api.example.com/users with the above JSON body.
+3. Observe the response status code.
+4. Observe the response body.
+
+Expected Result:
+- Response status code is 400 Bad Request.
+- Response JSON contains details about validation errors.
+- There is an error message for "name" indicating it must not be empty.
+- There is an error message for "email" indicating the format is invalid.
+- No user record is created on the server side for this invalid request.

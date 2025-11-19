@@ -1,0 +1,25 @@
+
+Test Case ID: CREATE-USER-201
+Title: Create user returns 201 and echoes created user
+
+Preconditions:
+- JSONPlaceholder API is available at https://jsonplaceholder.typicode.com.
+- API supports creating users via POST /users.
+
+Steps:
+1. Prepare a JSON request body:
+   {
+     "name": "Test User",
+     "username": "testuser_automation",
+     "email": "test.user@example.com"
+   }
+2. Send a POST request to https://jsonplaceholder.typicode.com/users with the above JSON body.
+3. Observe the response status code.
+4. Observe the response body.
+
+Expected Result:
+- Response status code is 201 (Created) or 200 if the API uses 200 for successful creation.
+- Response JSON contains at least the fields: id, name, username, email.
+- Field "id" is an integer.
+- Fields "name", "username", and "email" match the values sent in the request body.
+- Content-Type header of the response is "application/json" (or equivalent JSON type).

@@ -1,0 +1,17 @@
+Test Case ID: GET-PROFILE-401
+Title: Get profile without token returns 401 Unauthorized
+
+Preconditions:
+- API Gateway is available at https://api.example.com.
+- Endpoint GET /profile requires a valid Bearer token in the Authorization header.
+
+Steps:
+1. Do NOT include any Authorization header.
+2. Send a GET request to https://api.example.com/profile.
+3. Observe the response status code.
+4. Observe the response body.
+
+Expected Result:
+- Response status code is 401.
+- Response JSON contains a field "error" or "message" explaining that authentication is required or token is missing/invalid.
+- No sensitive profile data (like email, full name, phone) is returned in the response when the request is unauthorized.

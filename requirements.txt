@@ -1,0 +1,6 @@
+strands-agents[openai]
+pydantic
+pydantic-settings
+PyYAML
+requests
+pytest

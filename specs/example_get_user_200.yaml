@@ -1,0 +1,24 @@
+id: get_user_200
+name: JSONPlaceholder – Get user returns 200
+description: Verify that /users/{id} returns 200 and a valid user object.
+
+base_url: https://jsonplaceholder.typicode.com
+path: /users/{id}
+method: GET
+
+path_params:
+  id: 1
+
+expected_status: 200
+
+json_required_fields:
+  - id
+  - name
+  - username
+  - email
+
+json_field_types:
+  id: int
+  name: str
+  username: str
+  email: str

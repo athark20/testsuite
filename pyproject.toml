@@ -1,0 +1,27 @@
+[project]
+name = "api-testgen"
+version = "0.1.0"
+description = "LLM-assisted API test generator (Strands + OpenAI + pytest)"
+authors = [{ name = "Athar Khan" }]
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "strands-agents[openai]",
+    "pydantic",
+    "pydantic-settings",
+    "PyYAML",
+    "requests",
+    "pytest",
+]
+
+[project.scripts]
+api-testgen = "api_testgen.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+markers = [
+    "integration: tests that hit live LLM / HTTP and may be slow",
+]

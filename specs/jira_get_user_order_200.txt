@@ -1,0 +1,22 @@
+
+Test Case ID: GET-USER-ORDER-200
+Title: Get order details for a specific user returns 200
+
+Preconditions:
+- Orders API is available at https://api.example.com.
+- Endpoint GET /users/{userId}/orders/{orderId} returns details for a specific order of a user.
+- There exists a user with id=123 having an order with id=456.
+
+Steps:
+1. Send a GET request to https://api.example.com/users/123/orders/456.
+2. Observe the response status code.
+3. Observe the response body.
+
+Expected Result:
+- Response status code is 200.
+- Response JSON contains at least:
+  - "orderId" as an integer with value 456.
+  - "userId" as an integer with value 123.
+  - "status" as a string (e.g., "PAID", "SHIPPED").
+  - "totalAmount" as a number (float or integer).
+- The combination of "userId" and "orderId" in the response should match the values used in the request path.

@@ -1,0 +1,17 @@
+Test Case ID: GET-USER-200
+Title: Get user returns 200 for valid id
+
+Preconditions:
+- JSONPlaceholder API is available at https://jsonplaceholder.typicode.com.
+- User with id=1 exists in the system.
+
+Steps:
+1. Send a GET request to https://jsonplaceholder.typicode.com/users/1.
+2. Observe the response status code.
+3. Observe the response body.
+
+Expected Result:
+- Response status code is 200.
+- Response JSON contains at least the fields: id, name, username, email.
+- Field "id" is an integer.
+- Fields "name", "username", and "email" are strings.

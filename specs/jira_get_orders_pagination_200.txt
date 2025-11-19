@@ -1,0 +1,20 @@
+Test Case ID: GET-ORDERS-PAGINATION-200
+Title: Get orders returns paginated results with correct metadata
+
+Preconditions:
+- Orders API is available at https://api.example.com.
+- Endpoint GET /orders supports pagination via query parameters: page and pageSize.
+
+Steps:
+1. Send a GET request to https://api.example.com/orders?page=1&pageSize=10.
+2. Observe the response status code.
+3. Observe the response body.
+
+Expected Result:
+- Response status code is 200.
+- Response JSON contains:
+  - a top-level field "items" which is an array of orders.
+  - a top-level field "page" with value 1.
+  - a top-level field "pageSize" with value 10.
+  - a top-level field "totalCount" which is an integer representing the total number of orders.
+- The "items" array should contain at most 10 order objects.

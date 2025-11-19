@@ -1,0 +1,16 @@
+Test Case ID: GET-USER-404
+Title: Get user returns 404 for non-existing id
+
+Preconditions:
+- JSONPlaceholder API is available at https://jsonplaceholder.typicode.com.
+- There is no user with id=99999 in the system.
+
+Steps:
+1. Send a GET request to https://jsonplaceholder.typicode.com/users/99999.
+2. Observe the response status code.
+3. Observe the response body.
+
+Expected Result:
+- Response status code is 404, or 200 with an empty object/array (depending on API behavior).
+- If the API returns a JSON error body, it should contain a field "error" or "message" describing that the user was not found.
+- No user details (like name, username, email) should be present for a non-existing user.

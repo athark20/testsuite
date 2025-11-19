@@ -1,0 +1,1 @@
+"""Reporting (summarizer + CLI renderer)."""
